@@ -1,5 +1,18 @@
 # Website current status
 
+## First visit ready for owner review (2026-12-26)
+
+The owner approved taking the local preview to publication. The renderer
+consumes the parent’s first-visit content for 0.4.0, including the guided
+quickstarts, tour, contextual Why links, recordings and provisional Mac
+instructions. A clean Mac install and live account sign-in remain unverified.
+
+Local checks passed for unit tests, content, preview and production builds,
+browser audits, update handling and a rehearsal of packaging and promotion.
+The owner opens and merges website-first-visit first. The parent then pins
+the merged revision. Test deployment and explicit owner acceptance of the
+actual candidate precede production. No deployment has occurred in this step.
+
 ## Selected E2E presentations in local preview (2026-11-18)
 
 The homepage links to the seven-step FastAPI, PostgreSQL and React walkthrough

@@ -106,6 +106,10 @@ if (process.argv.includes("--watch")) {
     const paths = [
       path.join(dir, "README.md"),
       ...walk(path.join(dir, "docs")),
+      ...["website-content", "devcapsule-src/devcapsule/assets/project_profiles/static_web"].flatMap(name => {
+        const folder = path.join(dir,name);
+        return fs.existsSync(folder) ? walk(folder) : [];
+      }),
       ...walk(path.join(dir, "engineering-docs/blog")),
       ...selectedFolders.flatMap(folder => {
         const full = path.join(dir, folder);

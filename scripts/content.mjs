@@ -1,3 +1,4 @@
+import { firstVisit } from "./first-visit.mjs";
 import { presentationPages } from "./presentations.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -920,10 +921,6 @@ export function buildContent() {
     });
     v.sidebar = { version: sidebarFor(v.version), current: sidebarFor("current") };
   }
-  versionAssets.main = {
-    tree: dir,
-    files: [...new Set([...(versionAssets.main?.files ?? []), ...assets])].sort(),
-  };
   for (const v of versions) {
     const isCurrent = v === current;
     const noindexVersion = v.status === "development" || v.status === "unsupported";
@@ -1012,6 +1009,11 @@ export function buildContent() {
       noindex: false,
     });
   }
+  const visit = firstVisit(dir, manifest.current, presentations, pages, assets, hash);
+  versionAssets.main = {
+    tree: dir,
+    files: [...new Set([...(versionAssets.main?.files ?? []), ...assets])].sort(),
+  };
   const urls = pages.map((p) => p.url);
   const duplicate = urls.find((u, i) => urls.indexOf(u) !== i);
   if (duplicate) fail(`two pages would publish at ${duplicate}`);
@@ -1062,6 +1064,7 @@ export function buildContent() {
     releases: releases.map(({ html, toc, ...r }) => r),
     currentRelease: currentRelease ? { tag: currentRelease.tag, version: currentRelease.version, released: currentRelease.released, releasedLabel: currentRelease.releasedLabel, url: currentRelease.url, description: currentRelease.description } : null,
     landing: site,
+    visit,
     versions: versions.map((v) => v.summary),
     groups,
     current: current.summary,

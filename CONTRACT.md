@@ -219,6 +219,24 @@ problem. A README without any marker is read by the original heading adapter
 as long as it lasts, so the site builds while the producer adopts the
 markers.
 
+### Optional first visit
+
+`website-content/first-visit.json` is a trusted, reviewed producer input.
+It supplies the hero, eight ordered chapters and their explanations, the
+quickstart profiles and text, installation commands and starter cue points.
+Guide text includes inline HTML. No remote content is fetched by the player.
+The file is optional. Its `release` must match the current version to
+enable the experience. Absent or mismatched content keeps the README home.
+
+The matching input requires the full-stack presentation, current guide
+targets for each chapter and profile, and `starter.png`, `starter.vtt` and
+`starter.webm` beside the JSON. The browser exercise uses the static-web
+profile HTML and styles from the content checkout in scriptless frames.
+These inputs contribute to the content digest. The interactive routes
+`#/tour/`, `#/why/`, `#/start/` and `#/download/` are fragments of the
+landing page. Original README anchors and the HTML page without JavaScript
+remain available. Existing presentation and documentation paths stay stable.
+
 ## 4. Roles
 
 | Role | Meaning |
