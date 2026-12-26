@@ -3,3 +3,6 @@
 {% elif entry.version.status == 'unsupported' %}<aside class="version-banner banner-unsupported"><strong>Unsupported.</strong> Version {{ entry.version.label }} is no longer maintained and the project does not say whether it still works. <a href="{{ site.current.url | url }}">Read the current version, {{ site.current.label }}.</a>{% if entry.version.note %} {{ entry.version.note }}{% endif %}</aside>
 {% elif entry.version.note and entry.copy == 'version' %}<aside class="version-banner banner-note">{{ entry.version.note }}</aside>
 {% endif %}
+{% if site.visit.macNotice and entry.version.current and (entry.file == 'docs/platforms/macos.md' or entry.file == 'docs/getting-started/install.md') %}
+<aside class="version-banner banner-note">{{ site.visit.macNotice }} <a href="https://github.com/mycodespace-ai/devcapsule/releases/tag/macos-arm64-v{{ site.visit.release }}">Mac release instructions ↗</a></aside>
+{% endif %}

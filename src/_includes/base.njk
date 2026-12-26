@@ -26,7 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/tokens-and-base.css' | url }}">
-  <link rel="stylesheet" href="{{ '/assets/site.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/palettes.css' | url }}">
+  <link rel="stylesheet" id="reading-style" href="{{ '/assets/site.css' | url }}">
   {% if entry.kind == 'presentation' %}
   <link rel="stylesheet" href="{{ '/assets/presentation.css' | url }}">
   <script src="{{ '/assets/presentation.js' | url }}" defer></script>
@@ -76,5 +77,12 @@
   </div>
 </footer>
 <div class="sr-only" role="status" id="copy-status"></div>
+{% if entry.kind == 'home' and site.visit %}
+<link id="visit-style" rel="stylesheet" media="not all" href="{{ '/assets/visit/style.css' | url }}">
+<script type="application/json" id="visit-content">{{ site.visit | scriptJson | safe }}</script>
+{% for script in ['icons', 'lab', 'films', 'why', 'app'] %}
+<script defer src="{{ ('/assets/visit/' + script + '.js') | url }}"></script>
+{% endfor %}
+{% endif %}
 </body>
 </html>

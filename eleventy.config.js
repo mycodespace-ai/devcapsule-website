@@ -3,6 +3,7 @@ import { captionTrack } from "./scripts/presentations.mjs";
 export default function (config) {
   const site = buildContent();
   config.addGlobalData("site", site);
+  config.addFilter("scriptJson", value => JSON.stringify(value).replaceAll("<", "\\u003c"));
   config.addGlobalData("preview", site.manifest.mode !== "production");
   config.addGlobalData("origin", process.env.SITE_ORIGIN || "");
   config.addFilter("url", siteUrl);

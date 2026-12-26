@@ -33,7 +33,7 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(base);
+    await page.goto(new URL("#main",base).href);
     const player = page.locator(".workspace-figure--video");
     const walkthrough = player.getByRole("link", { name: /^Step-by-step walkthrough/ });
     if (await walkthrough.count()) {
