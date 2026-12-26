@@ -88,10 +88,29 @@ Further detail is in [README.md](README.md#validate) and [DEVELOPING.md](DEVELOP
 - Manual `workflow_dispatch` rights on both repositories, held by the owner.
   No personal token exists or is needed; the candidate job uses the built-in
   Actions token.
-- Agents have SSH push access and no GitHub API or pull-request rights: push a
-  branch, prepare the compare link, and the owner opens and merges the PR.
 - The committed DevCapsule manifest recommends host networking so the host
   browser can reach the loopback preview; a developer may decline it.
+
+## GitHub pull requests
+
+Use Git over SSH for fetches and branch pushes. After the gate passes,
+agents may use the owner's provisioned GitHub CLI to inspect, open and
+update pull requests in `mycodespace-ai/devcapsule-website`. The owner
+merges and dispatches publication workflows.
+
+When `/opt/xtras/miniconda3/envs/gh/bin/gh` exists, activate the environment
+in every shell call that uses the CLI. Check login once before first use
+in a session, shared with the parent when using the same environment.
+
+```bash
+source /opt/xtras/miniconda3/etc/profile.d/conda.sh && conda activate gh && gh auth status -h github.com
+```
+
+Specify `--repo mycodespace-ai/devcapsule-website` to target this repository
+from either checkout. If authentication fails, stop and ask the owner to run
+`gh auth login -h github.com` without trying another credential. When the CLI
+is absent, give the owner the pushed branch's GitHub compare link to open
+the PR.
 
 ## Content Boundary
 
