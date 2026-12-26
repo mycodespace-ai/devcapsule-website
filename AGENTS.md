@@ -78,8 +78,8 @@ integration remain in DevCapsule and are linked from the backlog.
 
 Author product content in DevCapsule, never as a second copy here. Keep
 presentation and integration small. No production publication without the
-owner's explicit acceptance; the steps are in `PUBLISHING.md`. Agents have
-SSH access only: push a branch and prepare the PR compare link for the owner.
+owner's explicit acceptance; the steps are in `PUBLISHING.md`. Follow the GitHub pull request instructions in
+`WORKFLOW-LOCAL.md`. The owner merges and controls publication.
 
 Run the checks in `DEVELOPING.md` and inspect rendered results for visual
 changes. Requests from DevCapsule arrive as dated sections appended to

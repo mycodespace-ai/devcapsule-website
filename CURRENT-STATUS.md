@@ -1,5 +1,12 @@
 # Website current status
 
+## GitHub CLI for pull requests (2026-12-26)
+
+Website PR #15 merged at `9d30a0c`. The parent pins that revision for the
+first visit. The owner authorized agent PR delivery via the provisioned
+GitHub CLI. This independent workflow change keeps merges, test dispatch
+and production approval with the owner.
+
 ## First visit ready for owner review (2026-12-26)
 
 The owner approved taking the local preview to publication. The renderer

@@ -111,8 +111,8 @@ does not depend on Actions logs or artifacts still being available.
 1. Merge website `production-pages` into this repository's `main`, then merge
    DevCapsule `website/initial-cut`, which includes the updated test workflow
    and website submodule pin. With a squash merge, select the merged website
-   revision in the parent before merging it. The owner creates/merges PRs;
-   SSH delivery does not require GitHub app access.
+   revision in the parent before merging it. Follow each repository's
+   `WORKFLOW-LOCAL.md` for PR creation. The owner merges both PRs.
 2. In **mycodespace-ai/devcapsule-website → Settings → Pages**, select source
    **GitHub Actions**. Skip suggested workflow templates; our workflow exists.
 3. Set the custom domain to **devcapsule.mycodespace.ai**. Create DNS
