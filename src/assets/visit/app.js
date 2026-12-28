@@ -555,8 +555,8 @@ const macRelease = gh + '/releases/tag/' + macTag;
 function macGuide() {
   const installStep = step(
     1,
-    'Start Docker Desktop',
-    `<p>${guideText.macGuide1}</p>${tip(guideText.macGuide2 + external(macRelease, 'Mac release') + ' before you install.')}`,
+    'Check Docker and Buildx',
+    `<p>${guideText.macGuide1}</p>${command('docker info\ndocker buildx version', 'Mac Terminal')}${tip(guideText.macGuide2 + external(macRelease, 'Mac release') + ' before you install.')}`,
   );
   const verifyStep = step(
     2,
@@ -568,7 +568,7 @@ function macGuide() {
     'Open your first project',
     `<p>${guideText.macGuide4}</p>${btn('#/start/hello', 'Start without an AI account')}<p>${guideText.macGuide5}</p>${command(macExports, 'Shell profile')}<p>If the launcher reports a missing requirement, follow its instructions and retry. If something still doesn’t work, ${external(gh + '/issues/new', 'open a GitHub issue')}. Include your macOS and Docker Desktop versions and the error message. Remove secrets and private session URLs.</p>`,
   );
-  return `<div class="guidegrid"><div>${installStep + verifyStep + runStep}</div><aside class="rail"><span class="tile">${brand('apple', 26)}</span><h2>DevCapsule ${v}</h2><p>macOS · Apple silicon</p>${external(macRelease, 'Mac release files', 'textlink')}${external(gh + '/issues/new', 'Report a problem', 'textlink')}</aside></div>`;
+  return `<div class="guidegrid"><div>${installStep + verifyStep + runStep}</div><aside class="rail"><span class="tile">${brand('apple', 26)}</span><h2>DevCapsule ${v}</h2><p>macOS · Apple silicon</p>${linkTo('platforms/macos', 'Mac installation guide')}${external(macRelease, 'Mac release files', 'textlink')}${external(gh + '/issues/new', 'Report a problem', 'textlink')}</aside></div>`;
 }
 
 function download(key) {
@@ -578,7 +578,7 @@ function download(key) {
  <div class="pick os">${[
    ['linux', 'Linux x86-64'],
    ['windows11', 'Windows · WSL2'],
-   ['apple', 'Mac · Experimental'],
+   ['apple', 'Mac · Apple silicon'],
  ]
    .map(([img, label], k) => `<button data-os="${k}">${brand(img, 22)}${label}</button>`)
    .join('')}</div><div id="osbody"></div>`,
