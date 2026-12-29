@@ -1,5 +1,12 @@
 # Website current status
 
+## Apple silicon installation (2026-12-28)
+
+The owner confirmed the Apple silicon download is ready for ordinary use.
+The download tab now names the architecture and checks Docker and Buildx.
+Parent content supplies the verified install block and current Mac guide.
+The 0.4.0 GitHub release description still carries the earlier wording.
+
 ## GitHub CLI for pull requests (2026-12-26)
 
 Website PR #15 merged at `9d30a0c`. The parent pins that revision for the
